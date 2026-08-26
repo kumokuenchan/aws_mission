@@ -1,0 +1,141 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "High Frequency Trading - Kinesis Streaming Architecture with Automated Enhanced Metrics",
+  "Resources": {
+    "TradeEventsStream": {
+      "Type": "AWS::Kinesis::Stream",
+      "Properties": {
+        "Name": "trade-events-stream",
+        "ShardCount": 4,
+        "RetentionPeriodHours": 168,
+        "StreamEncryption": {
+          "EncryptionType": "KMS",
+          "KeyId": "alias/aws/kinesis"
+        }
+      }
+    },
+    "TradeEventsEFOConsumer": {
+      "Type": "AWS::Kinesis::StreamConsumer",
+      "DependsOn": "TradeEventsStream",
+      "Properties": {
+        "ConsumerName": "trade-events-efo-consumer",
+        "StreamARN": {
+          "Fn::GetAtt": [
+            "TradeEventsStream",
+            "Arn"
+          ]
+        }
+      }
+    },
+    "KinesisMetricsLambdaRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        ],
+        "Policies": [
+          {
+            "PolicyName": "KinesisEnhancedMonitoringPolicy",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kinesis:EnableEnhancedMonitoring",
+                    "kinesis:DisableEnhancedMonitoring"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "TradeEventsStream",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "KinesisMetricsLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Handler": "index.handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "KinesisMetricsLambdaRole",
+            "Arn"
+          ]
+        },
+        "Runtime": "python3.11",
+        "Timeout": 60,
+        "Code": {
+          "ZipFile": "import boto3\nimport cfnresponse\n\ndef handler(event, context):\n    kinesis = boto3.client('kinesis')\n    stream_name = event['ResourceProperties']['StreamName']\n    metrics = event['ResourceProperties']['Metrics']\n    \n    try:\n        if event['RequestType'] in ['Create', 'Update']:\n            kinesis.enable_enhanced_monitoring(StreamName=stream_name, ShardLevelMetrics=metrics)\n        elif event['RequestType'] == 'Delete':\n            kinesis.disable_enhanced_monitoring(StreamName=stream_name, ShardLevelMetrics=metrics)\n        cfnresponse.send(event, context, cfnresponse.SUCCESS, {})\n    except Exception as e:\n        print(e)\n        cfnresponse.send(event, context, cfnresponse.FAILED, {'Message': str(e)})\n"
+        }
+      }
+    },
+    "EnableEnhancedMetricsCustomResource": {
+      "Type": "Custom::KinesisEnhancedMonitoring",
+      "DependsOn": [
+        "TradeEventsStream",
+        "TradeEventsEFOConsumer",
+        "KinesisMetricsLambdaFunction"
+      ],
+      "Properties": {
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "KinesisMetricsLambdaFunction",
+            "Arn"
+          ]
+        },
+        "StreamName": {
+          "Ref": "TradeEventsStream"
+        },
+        "Metrics": [
+          "IncomingBytes",
+          "OutgoingBytes",
+          "IteratorAgeMilliseconds"
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "StreamNameOutput": {
+      "Description": "The name of the Kinesis Stream",
+      "Value": {
+        "Ref": "TradeEventsStream"
+      }
+    },
+    "StreamArnOutput": {
+      "Description": "The ARN of the Kinesis Stream",
+      "Value": {
+        "Fn::GetAtt": [
+          "TradeEventsStream",
+          "Arn"
+        ]
+      }
+    },
+    "ConsumerArnOutput": {
+      "Description": "The ARN of the Enhanced Fan-Out Consumer",
+      "Value": {
+        "Fn::GetAtt": [
+          "TradeEventsEFOConsumer",
+          "ConsumerARN"
+        ]
+      }
+    }
+  }
+}

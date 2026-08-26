@@ -1,0 +1,31 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Resources": {
+    "OrderBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": "order-intake-bucket",
+        "NotificationConfiguration": {
+          "LambdaConfigurations": [
+            {
+              "Event": "s3:ObjectCreated:*",
+              "Function": "arn:aws:lambda:ap-southeast-1:123456789012:function:order-processor"
+            }
+          ]
+        }
+      }
+    },
+    "OrderProcessor": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "order-processor",
+        "Runtime": "python3.11",
+        "Handler": "index.handler",
+        "Role": "arn:aws:iam::*:role/*",
+        "Code": {
+          "ZipFile": "def handler(event, context):\n    print('Processing order:', event)\n"
+        }
+      }
+    }
+  }
+}

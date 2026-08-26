@@ -1,0 +1,13 @@
+{
+  "httpMethod": "POST",
+  "path": "/missions/mission-abc/grade",
+  "pathParameters": { "id": "mission-abc" },
+  "headers": { "Content-Type": "application/json" },
+  "requestContext": {
+    "authorizer": {
+      "claims": { "sub": "user-123", "email": "test@example.com" }
+    }
+  },
+  "body": "this is not valid json or yaml }{{{",
+  "isBase64Encoded": false
+}

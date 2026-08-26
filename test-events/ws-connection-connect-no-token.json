@@ -1,0 +1,11 @@
+{
+  "requestContext": {
+    "routeKey": "$connect",
+    "connectionId": "test-connection-id-123",
+    "eventType": "CONNECT",
+    "domainName": "localhost",
+    "stage": "local"
+  },
+  "queryStringParameters": {},
+  "isBase64Encoded": false
+}

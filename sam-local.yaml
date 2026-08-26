@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SAM local testing template for AWS Mission Architect
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 30
+    CodeUri: backend/dist
+    Environment:
+      Variables:
+        USERS_TABLE: users-local
+        MISSIONS_TABLE: missions-local
+        CONVERSATIONS_TABLE: conversations-local
+        WS_CONNECTIONS_TABLE: ws-connections-local
+        MISSION_QUEUE_URL: http://localhost:4566/000000000000/mission-queue
+        WS_ENDPOINT: http://localhost:3001
+        USER_POOL_ID: us-east-1_LOCALTEST
+        USER_POOL_CLIENT_ID: localclientid
+        AWS_REGION: us-east-1
+
+Resources:
+  MissionGenerator:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/mission-generator.handler
+
+  HistoryProfile:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/history-profile.handler
+
+  AutoGrader:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/auto-grader.handler
+
+  AiWorker:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/ai-worker.handler
+
+  ChatHints:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/chat-hints.handler
+
+  WsConnection:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/ws-connection.handler

@@ -1,0 +1,13 @@
+{
+  "httpMethod": "POST",
+  "path": "/missions/mission-abc/grade",
+  "pathParameters": { "id": "mission-abc" },
+  "headers": { "Content-Type": "application/json" },
+  "requestContext": {
+    "authorizer": {
+      "claims": { "sub": "user-123", "email": "test@example.com" }
+    }
+  },
+  "body": "{\"AWSTemplateFormatVersion\":\"2010-09-09\",\"Resources\":{\"MyBucket\":{\"Type\":\"AWS::S3::Bucket\",\"Properties\":{\"VersioningConfiguration\":{\"Status\":\"Enabled\"}}},\"MyFunction\":{\"Type\":\"AWS::Lambda::Function\",\"Properties\":{\"Runtime\":\"nodejs22.x\",\"Handler\":\"index.handler\",\"Role\":\"arn:aws:iam::123456789012:role/lambda-role\",\"Code\":{\"ZipFile\":\"exports.handler = async () => ({});\"}}}}}",
+  "isBase64Encoded": false
+}

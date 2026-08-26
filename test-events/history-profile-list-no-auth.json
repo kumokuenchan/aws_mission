@@ -1,0 +1,14 @@
+{
+  "httpMethod": "GET",
+  "path": "/missions",
+  "pathParameters": null,
+  "queryStringParameters": null,
+  "headers": {},
+  "requestContext": {
+    "authorizer": {
+      "claims": {}
+    }
+  },
+  "body": null,
+  "isBase64Encoded": false
+}

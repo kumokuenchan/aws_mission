@@ -1,0 +1,114 @@
+<mxGraphModel adaptiveColors="auto" pageWidth="1654" pageHeight="1169" dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="2" value="AWS Mission Architect — System Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="220" y="20" width="820" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="c1" value="Client" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="80" width="1220" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="c2" value="User Browser&#xa;(React SPA / Chat UI / History Dashboard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="c1">
+      <mxGeometry x="480" y="35" width="240" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" value="Edge, CDN &amp; Auth" style="swimlane;startSize=30;fillColor=#e8f4f8;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="220" width="1220" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="Amazon CloudFront&#xa;(CDN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#6A3FBF;fontColor=#ffffff;" vertex="1" parent="e1">
+      <mxGeometry x="80" y="35" width="160" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" value="Amazon S3&#xa;(Static Hosting)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3F8624;strokeColor=#2D6019;fontColor=#ffffff;" vertex="1" parent="e1">
+      <mxGeometry x="300" y="35" width="160" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="Amazon Cognito&#xa;(Auth &amp; Sessions)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BF0816;strokeColor=#8C0610;fontColor=#ffffff;" vertex="1" parent="e1">
+      <mxGeometry x="680" y="35" width="160" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="Amazon API Gateway&#xa;(REST + WebSocket)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7157B;strokeColor=#C41362;fontColor=#ffffff;" vertex="1" parent="e1">
+      <mxGeometry x="960" y="35" width="180" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1" value="Application Compute (AWS Lambda — Serverless, Auto-Scaling)" style="swimlane;startSize=30;fillColor=#fff0e6;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="360" width="1220" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2" value="Lambda&#xa;Mission Generator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#E07B00;fontColor=#ffffff;" vertex="1" parent="l1">
+      <mxGeometry x="80" y="35" width="160" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3" value="Lambda&#xa;History &amp; Profile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#E07B00;fontColor=#ffffff;" vertex="1" parent="l1">
+      <mxGeometry x="500" y="35" width="160" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4" value="Lambda&#xa;Auto-Grader (Stretch Goal)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#E07B00;fontColor=#ffffff;dashed=1;" vertex="1" parent="l1">
+      <mxGeometry x="960" y="35" width="190" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="q1" value="Async Processing &amp; AI Rate Limiting" style="swimlane;startSize=30;fillColor=#fff9e6;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="500" width="1220" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="q2" value="Amazon SQS&#xa;(AI Request Buffer Queue)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#E07B00;fontColor=#ffffff;" vertex="1" parent="q1">
+      <mxGeometry x="80" y="35" width="200" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="a1" value="AI Layer" style="swimlane;startSize=30;fillColor=#f3e8ff;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="640" width="1220" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="a2" value="Lambda AI Worker&#xa;(Polls SQS, Manages Throttling)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#E07B00;fontColor=#ffffff;" vertex="1" parent="a1">
+      <mxGeometry x="80" y="35" width="220" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="a3" value="Amazon Bedrock&#xa;(Claude — LLM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#6A3FBF;fontColor=#ffffff;" vertex="1" parent="a1">
+      <mxGeometry x="500" y="35" width="180" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="d1" value="Data Layer (Amazon DynamoDB — NoSQL)" style="swimlane;startSize=30;fillColor=#e8f5e9;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="780" width="1220" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="d2" value="DynamoDB&#xa;Users &amp; Profiles" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#3F8624;strokeColor=#2D6019;fontColor=#ffffff;" vertex="1" parent="d1">
+      <mxGeometry x="80" y="15" width="160" height="85" as="geometry"/>
+    </mxCell>
+    <mxCell id="d3" value="DynamoDB&#xa;Challenge History" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#3F8624;strokeColor=#2D6019;fontColor=#ffffff;" vertex="1" parent="d1">
+      <mxGeometry x="500" y="15" width="160" height="85" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge1" value="Browse" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="c2" target="e2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge2" value="Login / Register" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" edge="1" source="c2" target="e4" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge3" value="API Calls" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="c2" target="e5" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="e2" target="e3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge5" value="Generate Mission" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="e5" target="l2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge6" value="Get History" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="e5" target="l3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge7" value="Submit for Grading" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" edge="1" source="e5" target="l4" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge8" value="Validate JWT" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" edge="1" source="e4" target="l2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge9" value="Enqueue AI Request" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="l2" target="q2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge10" value="Poll &amp; Process" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="q2" target="a2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge11" value="Generate Challenge" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="a2" target="a3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge12" value="Save Challenge" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="a2" target="d3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge13" value="Read / Write History" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="l3" target="d3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge14" value="Read Profile" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="l2" target="d2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="edge15" value="Update Grade Status" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" edge="1" source="l4" target="d3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="note1" value="Dashed lines = Stretch Goal (Auto-Grading)" style="text;html=1;strokeColor=none;fillColor=#fff9e6;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontStyle=2;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="900" y="930" width="300" height="30" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

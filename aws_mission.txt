@@ -1,0 +1,43 @@
+Project Proposal: AWS Mission Architect
+1. Overview
+The AWS Mission Architect is a web-based training platform designed to help engineers master AWS through practical application. Instead of following static, pre-defined tutorials, the app uses AI to generate dynamic, hands-on "missions" based on the user's specific learning goals.
+The goal for the developer is to build a robust, production-ready system that is cost-effective at rest but resilient under heavy load.
+
+2. Functional Requirements
+A. User Authentication & Profile
+Secure Login: Secure user registration and authentication system.
+User Sessions: Maintain state so users can track their individual progress.
+B. Challenge Configuration (The "Mission Control")
+Service Selection: A multi-select interface where users choose which AWS services they want to practice (e.g., "I want a challenge involving S3 and Lambda").
+Difficulty Scaling: Ability to select difficulty levels (e.g., Beginner, Intermediate, Advanced).
+Contextual Inputs: (Optional) Fields for additional parameters like "Industry" or "Budget Constraints" to make the AI prompt more specific.
+C. AI-Powered Challenge Generation
+Dynamic Prompting: The system must interface with an LLM (Large Language Model) to generate a structured challenge based on user inputs.
+Challenge Structure: Each output must include:
+A "Scenario" (The business problem).
+"Architecture Requirements" (The technical goals).
+"Success Criteria" (How to know if you've finished).
+D. Chat-based Interface
+Interactive UI: A modern frontend where the challenge is presented, and users can ask follow-up questions to the AI for hints or clarification.
+E. Challenge History
+Persistence: A dashboard where users can review their past generated challenges and continue where they left off.
+F. Auto-Grading (Stretch Goal)
+Verification: A mechanism to check if the user has actually deployed the resources correctly in their own AWS environment (via SDK calls or template analysis).
+
+3. Non-Functional Requirements (The "Architectural Constraints")
+A. "Pay-as-you-Grow" Cost Model
+Idle Efficiency: The application must incur near-zero costs when there is no traffic.
+Resource Choice: The developer should prioritize managed services that charge based on usage rather than provisioned uptime.
+B. Elastic Scalability
+Auto-Scaling: The architecture must be able to handle a sudden influx of users automatically without manual intervention or performance degradation.
+C. AI Resilience & Throttling Management
+Request Buffering: AI providers often have strict rate limits. The application must handle these limits gracefully.
+User Experience: If the AI is throttled or slow, the UI should not hang or return an error to the user. The system must manage the "waiting" state (e.g., using asynchronous processing or queues) to ensure a smooth experience.
+
+4. Expected User Flow
+Sign In: User logs into the platform.
+Select Tools: User checks "DynamoDB" and "API Gateway" and sets difficulty to "Intermediate."
+Generate: User hits "Generate Mission."
+Process: The backend receives the request, manages any AI provider bottlenecks, and triggers the AI.
+Build: The user receives the mission and starts building in their AWS sandbox.
+Reflect: The user saves the mission to their history for future reference.

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+cdk.out/
+.env
+.env.local
+*.js.map
+*.d.ts
+.superpowers/
+
+# Build/synth output
+cdk.out*/
+
+# Browser automation session artifacts (can capture auth tokens)
+.playwright-mcp/
+
+# OS cruft
+.DS_Store

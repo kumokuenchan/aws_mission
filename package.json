@@ -1,0 +1,5 @@
+{
+  "name": "aws-mission-architect",
+  "private": true,
+  "workspaces": ["infra", "backend", "frontend"]
+}

@@ -1,0 +1,13 @@
+{
+  "httpMethod": "POST",
+  "path": "/missions/mission-abc/grade",
+  "pathParameters": { "id": "mission-abc" },
+  "headers": { "Content-Type": "application/json" },
+  "requestContext": {
+    "authorizer": {
+      "claims": {}
+    }
+  },
+  "body": "{}",
+  "isBase64Encoded": false
+}

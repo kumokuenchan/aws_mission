@@ -1,0 +1,12 @@
+{
+  "httpMethod": "POST",
+  "path": "/missions",
+  "headers": { "Content-Type": "application/json" },
+  "requestContext": {
+    "authorizer": {
+      "claims": { "sub": "user-123", "email": "test@example.com" }
+    }
+  },
+  "body": "{\"difficulty\": \"beginner\"}",
+  "isBase64Encoded": false
+}
